@@ -1,0 +1,42 @@
+<header class="flex justify-between items-center container mx-auto px-4 pt-4">
+  <app-logo />
+  <ul class="lg:flex justify-between items-center gap-10 hidden">
+    @for (item of navItems; track item.id) {
+    <li>
+      <a
+        class="text-base font-normal hover:cursor-pointer text-primary-blue hover:font-semibold"
+        >{{ item.title }}</a
+      >
+    </li>
+    }
+  </ul>
+
+  @if(isNavOpen()){
+  <ul
+    class="lg:hidden justify-between flex-col items-center gap-5 mt-5 flex absolute top-10 w-[90%] bg-white rounded-md shadow-2xl z-20 py-4"
+  >
+    @for (item of navItems; track item.id) {
+    <li>
+      <a
+        class="text-base font-normal hover:cursor-pointer text-primary-blue hover:font-semibold"
+        >{{ item.title }}</a
+      >
+    </li>
+    }
+  </ul>
+  }
+  <div class="hidden lg:block">
+    <button button title="Request Invite"></button>
+  </div>
+  <div class="block lg:hidden">
+    <button (click)="toggleIsNav()">
+      @if (isNavOpen()) {
+
+      <img src="images/icon-close.svg" alt="" />
+      }@else {
+
+      <img src="images/icon-hamburger.svg" alt="" />
+      }
+    </button>
+  </div>
+</header>

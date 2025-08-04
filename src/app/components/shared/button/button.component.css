@@ -1,0 +1,4 @@
+/* @import "tailwindcss";
+:host {
+  @apply text-xl text-cyan;
+} */
